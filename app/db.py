@@ -95,7 +95,7 @@ def run_transaction(fn: Callable[[pyodbc.Cursor], T], max_retries: int = 5) -> T
         try:
             connection = connect()
             cursor = connection.cursor()
-            cursor.timeout = 30
+            connection.timeout = 30
             cursor.execute("SET XACT_ABORT ON; SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;")
             result = fn(cursor)
             connection.commit()
